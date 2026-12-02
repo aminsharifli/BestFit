@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "node --watch src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js",
+    "start": "node --env-file=.env src/app.js",
+    "typecheck": "tsc --noEmit",
+    "report": "tsx scripts/report.ts",
     "db:psql": "docker compose exec db psql -U bestfit -d bestfit",
     "db:reset": "docker compose exec db psql -U bestfit -d bestfit -f /db/schema.sql -f /db/seed.sql"
   },
@@ -21,6 +24,14 @@
   },
   "homepage": "https://github.com/aminsharifli/BestFit#readme",
   "dependencies": {
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
