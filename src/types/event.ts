@@ -1,8 +1,26 @@
-export type Event = {
-    id: number,
-    title: string,
-    category: string | null,
-    description: string,
-    time: number,
-    price: number
+import { creatSportS } from "../../scripts/eventsApi.js"
+
+export type CategoryType = "Fitness" | "Yoga" | "Cardio" | "Combat" | "Strength" | "Dance" | "Flexibility";
+
+export type SportStatus = "DRAFT" | "PUBLISHED" | "CANCELLED" ;
+
+export interface Event {
+    id: number;
+    title: string;
+    category: CategoryType | null;
+    description: string;
+    time: number;
+    price: number;
+    status: SportStatus;
 }
+
+export interface creatSport {
+    title: string;
+    category?: CategoryType;
+    description: string;
+    time: number;
+    price: number;
+    status: SportStatus;
+}
+
+export type updateSport = Partial<creatSport>;
