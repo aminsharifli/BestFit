@@ -1,15 +1,17 @@
+import type { Request, Response, NextFunction } from "express";
+
 const CATEGORIES = ["Fitness", "Yoga", "Cardio", "Combat", "Strength", "Dance", "Flexibility"]
-export function validateEvent(req,res,next){
+export function validateEvent(req: Request, res: Response, next: NextFunction): void{
     const{title, category, description, time, price} = req.body;
     const errors = []
 
     if(typeof title !== "string" || title.trim() === ""){
         errors.push("Title tələb olunur")
     }
-    if(typeof description !=="string" || description.trim === ""){
+    if(typeof description !=="string" || description.trim() === ""){
         errors.push("Description mütleqdir")
     }
-    if(typeof time !=="string" || time.trim === ""){
+    if(typeof time !=="string" || time.trim() === ""){
         errors.push("Time mütleqdir")
     }
     if(typeof price !=="number" || price < 0){
@@ -19,7 +21,8 @@ export function validateEvent(req,res,next){
         errors.push("Category uyğun deyil")
     }
     if(errors.length > 0){
-        return res.status(400).json({ error: "Validation failded" , details: errors})
+        res.status(400).json({ error: "Validation failded" , details: errors})
+        return;
     }
     next()
 }

@@ -1,9 +1,11 @@
+import type { Request, Response } from "express";
+
 import { events } from "../data/events.js";
 import { pool } from "../db/pool.js"
 
 const COLUMNS = `id, title, category, description, time, price`
 
-export async function getEvents(req,res){
+export async function getEvents(req: Request ,res: Response): Promise<void>{
         const {title, category, description, time, maxPrice} = req.query;
         const conditions = []
         const params = []
@@ -35,45 +37,49 @@ export async function getEvents(req,res){
         res.json(result.rows);
 }
 
-export async function getIdEvents(req,res){
+export async function getIdEvents(req: Request ,res: Response): Promise<void>{
     const id = Number(req.params.id)
     if(Number.isNaN(id)){
-        return res.status(400).json({error: "Id must be a number"})
+        res.status(400).json({error: "Id must be a number"})
+        return;
     }
 
     const result = await pool.query(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
     const event = result.rows[0];
 
     if(!event){
-        return res.status(404).json({error: "Error not found"})
+        res.status(404).json({error: "Error not found"})
+        return;
     }
     res.json(event);
 }
 
-export async function postEvents(req,res){
+export async function postEvents(req: Request ,res: Response): Promise<void>{
     const {title, category, description, time, price} = req.body
     
     const result = await pool.query(
         `INSERT INTO events (title, category, description, time, price)
          VALUES ($1, $2, $3, $4, $5)
-         RETURNING ${COLUMNS}`
+         RETURNING ${COLUMNS}`,
         [title, category, description, time, price]
     );
     res.status(201).json(result.rows[0]);
 }
 
-export async function patchEvents(req, res){
+export async function patchEvents(req: Request , res: Response): Promise<void>{
     const id = Number(req.params.id);
     
     if(Number.isNaN(id)){
-        return res.status(400).json({ error: "id must be a number"});
+        res.status(400).json({ error: "id must be a number"});
+        return
     }
 
     const found = await pool.query(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
     const old = found.rows[0];
 
     if(!old){
-        return res.status(404).json({ error: "Event not found" });
+        res.status(404).json({ error: "Event not found" });
+        return
     }
 
     const event = { ...old, ...req.body};
@@ -89,16 +95,18 @@ export async function patchEvents(req, res){
     res.json(result.rows[0]);
 }
 
-export async function deletEvents(req, res){
+export async function deletEvents(req: Request , res: Response): Promise<void>{
     const id = Number(req.params.id)
     if(Number.isNaN(id)){
-        return res.status(400).json({error: "id reqem olmalidir"});
+        res.status(400).json({error: "id reqem olmalidir"});
+        return
     }
 
     const result = await pool.query("DELET FROM events WHERE id = $1" , [id]);
 
-    if(index === -1){
-        return res.status(404).json({error: "Bele event yoxdur"})
+    if(result.rowCount === 0){
+        res.status(404).json({error: "Bele event yoxdur"})
+        return
     }
 
     res.status(204).end();

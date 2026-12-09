@@ -1,5 +1,7 @@
+import type { Request, Response, NextFunction } from "express";
+
 const CATEGORIES = ["Fitness", "Yoga", "Cardio", "Combat", "Strength", "Dance", "Flexibility"]
-export function patchValidateEvents(req,res,next){
+export function patchValidateEvents(req: Request,res: Response ,next: NextFunction): void{
     const{title, category, description, time, price} = req.body;
     const errors = []
 
@@ -10,10 +12,10 @@ export function patchValidateEvents(req,res,next){
     if(title !== undefined && (typeof title !== "string" || title.trim() === "")){
         errors.push("Title tələb olunur")
     }
-    if(description !== undefined && (typeof description !=="string" || description.trim === "")){
+    if(description !== undefined && (typeof description !=="string" || description.trim() === "")){
         errors.push("Description mütleqdir")
     }
-    if(time !== undefined && (typeof time !=="string" || time.trim === "")){
+    if(time !== undefined && (typeof time !=="string" || time.trim() === "")){
         errors.push("Time mütleqdir")
     }
     if(price !== undefined && (typeof price !=="number" || price < 0)){
@@ -23,7 +25,8 @@ export function patchValidateEvents(req,res,next){
         errors.push("Category uyğun deyil")
     }
     if(errors.length > 0){
-        return res.status(400).json({ error: "Validation failded" , details: errors})
+        res.status(400).json({ error: "Validation failded" , details: errors})
+        return 
     }
     next()
 }

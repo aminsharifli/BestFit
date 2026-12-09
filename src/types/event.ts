@@ -1,5 +1,3 @@
-import { creatSportS } from "../../scripts/eventsApi.js"
-
 export type CategoryType = "Fitness" | "Yoga" | "Cardio" | "Combat" | "Strength" | "Dance" | "Flexibility";
 
 export type SportStatus = "DRAFT" | "PUBLISHED" | "CANCELLED" ;
