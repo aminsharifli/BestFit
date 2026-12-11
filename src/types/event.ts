@@ -22,3 +22,11 @@ export interface creatSport {
 }
 
 export type updateSport = Partial<creatSport>;
+
+export interface SportFilter {
+    title?: string;
+    category?: string;
+    description?: string;
+    time?: string;
+    maxPrice?: string;
+}
