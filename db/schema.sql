@@ -7,5 +7,7 @@ CREATE TABLE events(
     description     text,
     time    time    NOT NULL,
     price   numeric(10,2)   NOT NULL
+    status    text          NOT NULL DEFAULT 'PUBLISHED'
+            CHECK (status IN ('DRAFT', 'PUBLISHED', 'CANCELLED'))
 )
 
