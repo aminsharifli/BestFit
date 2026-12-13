@@ -11,7 +11,8 @@ const CONFIG = {
       category: "Fitness",
       description: "A full-body strength and endurance workout.",
       time: "10:00",
-      price: 15
+      price: 15,
+      coach: 2
   },
   // PATCH üçün bir sahə — dəyəri validBody-dəkindən fərqli olsun
   patchBody: { price: 9 },

@@ -1,8 +1,9 @@
 import type { Request, Response, NextFunction } from "express";
 
 const CATEGORIES = ["Fitness", "Yoga", "Cardio", "Combat", "Strength", "Dance", "Flexibility"]
+const STATUSES = ["DRAFT", "PUBLISHED", "CANCELLED"]
 export function patchValidateEvents(req: Request,res: Response ,next: NextFunction): void{
-    const{title, category, description, time, price} = req.body;
+    const{title, category, description, time, price, status, coach} = req.body;
     const errors = []
 
     if(Object.keys(req.body).length === 0){
@@ -23,6 +24,12 @@ export function patchValidateEvents(req: Request,res: Response ,next: NextFuncti
     }
     if(category !== undefined && (category !== undefined && !CATEGORIES.includes(category))){
         errors.push("Category uyğun deyil")
+    }
+    if(status !== undefined && !STATUSES.includes(status)){
+        errors.push(`Status mütləqdir`)
+    }
+    if(coach !== undefined && (!Number.isInteger(coach) || coach < 1)){
+        errors.push(`Coach id mütləqdir`)
     }
     if(errors.length > 0){
         res.status(400).json({ error: "Validation failded" , details: errors})

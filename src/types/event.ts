@@ -10,6 +10,7 @@ export interface Event {
     time: number;
     price: number;
     status: SportStatus;
+    coach: number;
 }
 
 export interface creatSport {
@@ -19,6 +20,7 @@ export interface creatSport {
     time: number;
     price: number;
     status: SportStatus;
+    coach: number
 }
 
 export type updateSport = Partial<creatSport>;
