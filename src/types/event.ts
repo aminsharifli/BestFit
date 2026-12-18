@@ -7,17 +7,24 @@ export interface Event {
     title: string;
     category: CategoryType | null;
     description: string;
-    time: number;
+    time: string;
     price: number;
     status: SportStatus;
     coach: number;
+}
+
+export interface SportWithCoach extends Event {
+    trainer: {
+        id: number;
+        name: string;
+    }
 }
 
 export interface creatSport {
     title: string;
     category?: CategoryType;
     description: string;
-    time: number;
+    time: string;
     price: number;
     status: SportStatus;
     coach: number

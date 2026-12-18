@@ -1,7 +1,7 @@
 import * as sportRepositories from "../repositories/sportRepositories.js"
-import type { creatSport, Event, SportFilter, updateSport } from "../types/event.js"
+import type { creatSport, Event, SportFilter, SportWithCoach, updateSport } from "../types/event.js"
 
-export async function listSports(filters: SportFilter): Promise<Event[]> {
+export async function listSports(filters: SportFilter): Promise<SportWithCoach[]> {
     return sportRepositories.findAll(filters);
 }
 
