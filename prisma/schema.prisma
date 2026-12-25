@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+    USER
+    TRAINER
+    ADMIN
+}
+
+enum SportStatus{
+    DRAFT
+    PUBLISHED
+    CANCELLED
+}
+
+model Category {
+  id               Int                @id @default(autoincrement())
+  name             String             @unique
+  sportCategories SportCategory[]
+
+  @@map("categories")
+}
+
+model Event {
+  id               Int                @id @default(autoincrement())
+  title            String
+  category         String?
+  description      String?
+  time             DateTime           @db.Time(6)
+  price            Decimal            @db.Decimal(10, 2)
+  status           SportStatus        @default(PUBLISHED)
+  coach            Int
+  users            User              @relation(fields: [coach], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  orders           Order[]
+  sportCategories  SportCategory[]
+
+  @@map("events")
+}
+
+model Order {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  sportId     Int      @map("event_id") 
+  quantity    Int
+  totalPrice  Decimal  @map("total_price")   @db.Decimal(10, 2)
+  createdAt   DateTime @map("created_at")  @default(now()) @db.Timestamptz(6)
+  event       Event    @relation(fields: [sportId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users       User    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("orders")
+}
+
+model SportCategory {
+  sportId     Int      @map("sport_id")
+  categoryId  Int      @map("category_id")
+  category  Category @relation(fields: [categoryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  event     Event     @relation(fields: [sportId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([sportId, categoryId])
+  @@map("sport_categories")
+}
+
+model User {
+  id     Int      @id @default(autoincrement())
+  name   String
+  email  String   @unique
+  role   Role     @default(USER)
+  events Event[]
+  orders Order[]
+
+  @@map("users")
+}

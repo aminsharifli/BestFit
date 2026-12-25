@@ -1,0 +1,13 @@
+import "dotenv/config"
+import { defineConfig, env } from "prisma/config"
+
+export default defineConfig({
+    schema: "prisma/schema.prisma",
+    migrations: {
+        path: "prisma/migrations",
+        seed: "docker compose exec -T db psql -U eventhub -d eventhub -f /db/seed.sql"
+    },
+    datasource:{
+        url: env("DATABASE_URL")
+    }
+});
